@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผังองค์กร มาซารุ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #e8b44c;
+  --gold-light: #f5d98a;
+  --gold-dim: #b8882a;
+  --black: #111111;
+  --dark: #1c1c1c;
+  --surface: #f4f2ed;
+  --card: #ffffff;
+  --border: #e2ddd4;
+  --text: #1a1a1a;
+  --muted: #888;
+  --red: #c0392b;
+  --green: #27ae60;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.07);
+  --shadow-inset: inset 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-gold: 0 4px 20px rgba(232,180,76,0.22), 0 1px 4px rgba(232,180,76,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--surface);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(232,180,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(0,0,0,0.04) 0%, transparent 60%);
+  color: var(--text); min-height: 100vh;
+}
+
+header {
+  background: var(--black);
+  background-image: linear-gradient(180deg, #1e1e1e 0%, #111111 100%);
+  color: #fff;
+  padding: 0 28px;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04) inset;
+}
+.header-brand { display: flex; flex-direction: column; }
+.header-brand h1 { font-size: 17px; font-weight: 600; letter-spacing: 0.3px; }
+.header-brand .sub { font-size: 11px; color: #888; margin-top: 1px; }
+.header-right { display: flex; gap: 8px; align-items: center; }
+.sync-status { font-size: 11px; color: #888; display: flex; align-items: center; gap: 5px; padding: 0 10px; }
+.sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #888; flex-shrink: 0; transition: background 0.3s; }
+.sync-dot.ok   { background: var(--green); }
+.sync-dot.err  { background: var(--red); }
+.sync-dot.spin { background: var(--gold); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.btn {
+  padding: 7px 14px; border-radius: 6px; border: none; cursor: pointer;
+  font-family: 'Sarabun', sans-serif; font-size: 13px; font-weight: 500;
+  transition: all 0.15s; white-space: nowrap;
+}
+.btn-gold {
+  background: var(--gold);
+  background-image: linear-gradient(180deg, #f0be5c 0%, #e8b44c 50%, #dba83e 100%);
+  color: var(--black);
+  box-shadow: 0 2px 6px rgba(232,180,76,0.35), 0 1px 0 rgba(255,255,255,0.3) inset;
+}
+.btn-gold:hover { background: var(--gold-dim); background-image: linear-gradient(180deg, #c8942e 0%, #b8882a 100%); color: #fff; box-shadow: 0 3px 10px rgba(232,180,76,0.4); }
+.btn-outline { background: transparent; color: #ccc; border: 1px solid #444; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #a93226; }
+.btn-ghost { background: transparent; color: var(--muted); border: none; }
+.btn-sm { padding: 4px 9px; font-size: 11px; }
+.btn-icon { padding: 5px 8px; font-size: 14px; }
+
+.btn-edit,
+.btn-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  line-height: 1;
+  transition: background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.btn-edit {
+  background: transparent;
+  border: 1.5px solid #e8b44c;
+  color: #b8882a;
+}
+.btn-edit svg { transition: stroke 0.18s; stroke: #b8882a; }
+.btn-edit:hover {
+  background: #e8b44c;
+  border-color: #e8b44c;
+  color: #111;
+  box-shadow: 0 2px 8px rgba(232,180,76,0.35);
+}
+.btn-edit:hover svg { stroke: #111; }
+.btn-delete {
+  background: transparent;
+  border: 1.5px solid #c0392b;
+  color: #c0392b;
+}
+.btn-delete svg { transition: stroke 0.18s; stroke: #c0392b; }
+.btn-delete:hover {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(192,57,43,0.35);
+}
+.btn-delete:hover svg { stroke: #fff; }
+.m-acts .btn-edit,
+.m-acts .btn-delete {
+  padding: 3px 7px;
+  font-size: 11px;
+  gap: 3px;
+  border-radius: 5px;
+}
+
+.tab-bar {
+  display: flex; background: var(--card);
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf8f4 100%);
+  border-bottom: 2px solid var(--border);
+  padding: 0 28px; gap: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.tab {
+  padding: 13px 20px; font-size: 13px; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  color: var(--muted); transition: all 0.15s; font-weight: 400;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab.active { border-color: var(--gold); color: var(--text); font-weight: 600; }
+.tab:hover:not(.active) { color: #555; }
+.tab-count { background: var(--surface); color: var(--muted); border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 500; }
+.tab.active .tab-count { background: #fff3cd; color: #7a5a00; }
+
+.content { padding: 22px 28px; }
+
+.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.search-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-wrap input {
+  width: 100%; padding: 9px 12px 9px 34px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13px; font-family: 'Sarabun', sans-serif;
+  background: var(--card); outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow-inset);
+}
+.search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,180,76,0.1), var(--shadow-inset); }
+.search-wrap .ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.filter-select {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; font-family: 'Sarabun', sans-serif; background: var(--card);
+  outline: none; cursor: pointer; color: var(--text);
+  box-shadow: var(--shadow-inset);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.filter-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,180,76,0.1), var(--shadow-inset); }
+
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow-md); transition: transform 0.15s, box-shadow 0.15s; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-card.hero { background: var(--black); background-image: linear-gradient(135deg, #1e1e1e 0%, #111111 100%); border-color: #2a2a2a; box-shadow: var(--shadow-lg), 0 0 0 1px rgba(232,180,76,0.1) inset; }
+.stat-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.3px; }
+.stat-card.hero .stat-label { color: #777; }
+.stat-num { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1; }
+.stat-num span { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.stat-card.hero .stat-num { color: var(--gold); }
+.stat-bar { margin-top: 8px; height: 3px; background: var(--surface); border-radius: 2px; box-shadow: var(--shadow-inset); }
+.stat-bar-fill { height: 3px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 2px; transition: width 0.6s ease; box-shadow: 0 0 6px rgba(232,180,76,0.4); }
+
+.table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); }
+table { width: 100%; border-collapse: collapse; }
+thead { background: var(--black); background-image: linear-gradient(180deg, #1e1e1e 0%, #111111 100%); }
+th { padding: 11px 14px; font-size: 11px; font-weight: 600; text-align: left; letter-spacing: 0.8px; color: var(--gold); white-space: nowrap; }
+td { padding: 9px 14px; font-size: 13px; border-bottom: 1px solid #f5f2ec; vertical-align: middle; transition: background 0.1s; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fffbf3; }
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-nick { background: #fff3cd; color: #7a5a00; }
+.badge-dept { background: #f0f0f0; color: #555; }
+.row-num { color: #ccc; font-size: 12px; }
+.row-actions { display: flex; gap: 5px; }
+
+#tab-org { overflow-x: auto; overflow-y: visible; margin: 0 -28px; padding: 0; scrollbar-width: none; -ms-overflow-style: none; }
+#tab-org::-webkit-scrollbar { display: none; }
+.org-chart {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 40px; width: max-content; min-width: 100%; gap: 0;
+}
+
+.ceo-box {
+  background: var(--black);
+  background-image: linear-gradient(135deg, #222 0%, #111 60%, #0d0d0d 100%);
+  color: var(--gold);
+  border: 2px solid var(--gold); border-radius: 12px;
+  padding: 14px 36px; text-align: center;
+  font-size: 15px; font-weight: 700; min-width: 240px;
+  box-shadow: var(--shadow-gold), 0 1px 0 rgba(255,255,255,0.06) inset;
+  position: relative;
+}
+.ceo-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,180,76,0.4), transparent);
+  border-radius: 12px 12px 0 0;
+}
+.ceo-box .role { font-size: 11px; color: #888; margin-top: 4px; font-weight: 400; letter-spacing: 0.5px; }
+
+.conn-v { width: 2px; background: linear-gradient(180deg, #c8c4bb 0%, #d8d4cc 100%); margin: 0 auto; flex-shrink: 0; box-shadow: 1px 0 2px rgba(0,0,0,0.06); }
+.conn-h { height: 2px; background: linear-gradient(90deg, #d0cdc5, #c8c4bb); align-self: stretch; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+.sec-row { display: flex; justify-content: center; gap: 12px; margin-top: 0; }
+.sec-box {
+  background: #fffbf0;
+  background-image: linear-gradient(160deg, #fffef8 0%, #fffbf0 100%);
+  border: 1.5px solid var(--gold); border-radius: var(--radius);
+  padding: 10px 14px; font-size: 12px; min-width: 200px; max-width: 230px;
+  box-shadow: 0 4px 16px rgba(232,180,76,0.14), 0 1px 4px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.9) inset;
+}
+.sec-title { font-weight: 700; font-size: 10px; color: #7a5a00; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.depts-row { display: flex; gap: 0; justify-content: flex-start; position: relative; flex-wrap: nowrap; }
+.dept-col { display: flex; flex-direction: column; align-items: center; width: 185px; flex-shrink: 0; padding: 0 4px; }
+.dept-header {
+  background: var(--dark);
+  background-image: linear-gradient(160deg, #282828 0%, #1c1c1c 50%, #161616 100%);
+  color: #fff;
+  border-radius: 8px; padding: 8px 10px; text-align: center;
+  font-size: 13px; font-weight: 700; width: 100%;
+  letter-spacing: 0.2px; cursor: default;
+  white-space: normal; word-break: break-word; line-height: 1.4;
+  border: 1px solid #383838;
+  border-top: 1px solid #484848;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.05) inset;
+}
+.dept-count { background: var(--gold); color: var(--black); border-radius: 10px; padding: 1px 7px; font-size: 11px; margin-left: 5px; font-weight: 700; }
+
+.member-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; width: 100%; }
+.member-card {
+  background: var(--card);
+  background-image: linear-gradient(160deg, #ffffff 0%, #fdfcfa 100%);
+  border: 1px solid var(--border);
+  border-bottom: 1px solid #ddd9d0;
+  border-radius: 6px;
+  padding: 5px 7px; font-size: 10.5px; display: flex; justify-content: space-between;
+  align-items: flex-start; cursor: default;
+  transition: border-color 0.12s, box-shadow 0.12s, transform 0.12s; width: 100%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.8) inset;
+}
+.member-card:hover { border-color: var(--gold); box-shadow: 0 2px 8px rgba(232,180,76,0.15), 0 1px 0 rgba(255,255,255,0.8) inset; transform: translateY(-1px); }
+
+/* ── Highlight colors ── */
+.member-card.hl-gold  { background: #fffbe6; border-color: #e8b44c; }
+.member-card.hl-red   { background: #fff0ee; border-color: #e74c3c; }
+.member-card.hl-green { background: #edfaf3; border-color: #27ae60; }
+.member-card.hl-blue  { background: #eaf4ff; border-color: #2980b9; }
+.member-card.hl-purple{ background: #f5eeff; border-color: #8e44ad; }
+.member-card.hl-gold  .m-name  { color: #7a5a00; }
+.member-card.hl-red   .m-name  { color: #c0392b; }
+.member-card.hl-green .m-name  { color: #1e8449; }
+.member-card.hl-blue  .m-name  { color: #1a6fa8; }
+.member-card.hl-purple.m-name  { color: #6c3483; }
+
+/* Context menu */
+.ctx-menu {
+  position: fixed; z-index: 9999;
+  background: var(--card);
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf8f4 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.6) inset;
+  padding: 6px; min-width: 160px;
+  animation: slideUp 0.15s ease;
+}
+.ctx-title { font-size: 10px; color: var(--muted); padding: 4px 8px 6px; font-weight: 600; letter-spacing: 0.4px; }
+.ctx-colors { display: flex; gap: 6px; padding: 2px 8px 8px; }
+.ctx-color {
+  width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+  border: 2px solid transparent; transition: transform 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.ctx-color:hover { transform: scale(1.2); }
+.ctx-color.active { border-color: #333; }
+.ctx-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.ctx-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 6px; cursor: pointer;
+  font-size: 12px; color: var(--text); transition: background 0.12s;
+}
+.ctx-item:hover { background: var(--surface); }
+.ctx-item.danger { color: var(--red); }
+.ctx-item.danger:hover { background: #fff0ee; }
+.m-info { flex: 1; min-width: 0; }
+.m-name { color: #111; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; line-height: 1.4; letter-spacing: 0.1px; }
+.m-nick { color: var(--gold); font-weight: 700; font-size: 10px; margin-top: 1px; }
+.m-acts { display: none; gap: 2px; flex-shrink: 0; align-items: center; }
+.member-card:hover .m-acts { display: flex; }
+
+.m-acts .btn-edit { padding: 2px 5px; font-size: 11px; gap: 2px; }
+.m-acts .btn-delete { padding: 2px 5px; font-size: 11px; gap: 2px; }
+
+.add-m-btn {
+  margin-top: 4px; background: transparent; border: 1px dashed #d0c8b8;
+  border-radius: 6px; padding: 4px; font-size: 10px; cursor: pointer;
+  color: #bbb; width: 100%; transition: all 0.15s; font-family: 'Sarabun', sans-serif;
+}
+.add-m-btn:hover { border-color: var(--gold); color: var(--gold); background: #fffbf0; }
+
+.dept-del-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  background: transparent; border: 1px solid #c0392b; border-radius: 4px;
+  color: #c0392b; cursor: pointer; font-family: 'Sarabun', sans-serif;
+  font-size: 9px; font-weight: 600; padding: 1px 5px; margin-left: 4px;
+  line-height: 1.4; transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  white-space: nowrap; vertical-align: middle;
+}
+.dept-del-btn svg { stroke: #c0392b; transition: stroke 0.18s; flex-shrink: 0; }
+.dept-del-btn:hover { background: #c0392b; color: #fff; box-shadow: 0 2px 6px rgba(192,57,43,0.3); }
+.dept-del-btn:hover svg { stroke: #fff; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.stat-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-md); transition: transform 0.15s, box-shadow 0.15s; }
+.stat-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-item .dept-name { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+.stat-item .dept-count-num { font-size: 24px; font-weight: 700; color: var(--text); }
+.stat-item .dept-count-num span { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+/* ── Modal base ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 999; align-items: center; justify-content: center; backdrop-filter: blur(2px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--card);
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf8f4 100%);
+  border-radius: 14px; padding: 28px; width: 440px; max-width: 95vw;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.28), 0 8px 24px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.5) inset;
+  animation: slideUp 0.2s ease;
+  max-height: 90vh; overflow-y: auto;
+  border: 1px solid rgba(226,221,212,0.6);
+}
+@keyframes slideUp { from{transform:translateY(16px);opacity:0} to{transform:none;opacity:1} }
+.modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+.form-group { margin-bottom: 13px; }
+.form-group label { display: block; font-size: 11px; color: #777; margin-bottom: 5px; font-weight: 600; letter-spacing: 0.3px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
+  border-radius: 7px; font-size: 13px; font-family: 'Sarabun', sans-serif;
+  transition: border-color 0.15s, box-shadow 0.15s; outline: none; background: var(--card);
+  box-shadow: var(--shadow-inset);
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,180,76,0.1), var(--shadow-inset); }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 22px; }
+.btn-cancel { background: #f0ede6; color: #666; border: none; }
+.btn-cancel:hover { background: #e5e0d8; }
+.btn-save { background: var(--black); color: var(--gold); border: none; }
+.btn-save:hover { background: #333; }
+
+/* badge รหัสแผนก */
+.dept-id-badge {
+  display: inline-block; background: #1c1c1c; color: var(--gold);
+  border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 700;
+  margin-left: 6px; letter-spacing: 0.5px; vertical-align: middle;
+}
+
+/* ── Multi-dept rows ── */
+.dept-queue { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.dept-queue-item {
+  background: #f9f7f2; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; display: flex; align-items: center; gap: 8px; position: relative;
+}
+.dept-queue-item .dq-name { flex: 1; font-size: 13px; font-weight: 600; }
+.dept-queue-item .dq-id { font-size: 11px; color: #888; }
+.dept-queue-item .dq-remove {
+  background: none; border: none; cursor: pointer; color: #c0392b;
+  font-size: 16px; line-height: 1; padding: 0 4px; font-weight: 700;
+  transition: opacity 0.15s;
+}
+.dept-queue-item .dq-remove:hover { opacity: 0.7; }
+
+.add-another-btn {
+  background: transparent; border: 1.5px dashed var(--gold); border-radius: 8px;
+  color: var(--gold-dim); font-family: 'Sarabun', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 8px; cursor: pointer; width: 100%; transition: all 0.15s; margin-top: 4px;
+}
+.add-another-btn:hover { background: #fffbf0; color: var(--gold); }
+
+/* ── Multi-member rows ── */
+.member-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.member-row {
+  display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center;
+  background: #f9f7f2; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+}
+.member-row input {
+  padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 6px;
+  font-size: 13px; font-family: 'Sarabun', sans-serif; outline: none; background: var(--card);
+  transition: border-color 0.15s;
+}
+.member-row input:focus { border-color: var(--gold); }
+.member-row input::placeholder { color: #ccc; }
+.member-row-remove {
+  background: none; border: none; cursor: pointer; color: #c0392b; font-size: 18px;
+  line-height: 1; padding: 0 4px; font-weight: 700; transition: opacity 0.15s; flex-shrink: 0;
+}
+.member-row-remove:hover { opacity: 0.7; }
+.member-row-label {
+  display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px;
+  padding: 0 10px; margin-bottom: 4px;
+}
+.member-row-label span { font-size: 11px; color: #777; font-weight: 600; letter-spacing: 0.3px; }
+
+.dept-modal-wide { width: 520px; }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--black);
+  background-image: linear-gradient(180deg, #1e1e1e 0%, #111 100%);
+  color: #fff; padding: 10px 20px; border-radius: 8px;
+  font-size: 13px; z-index: 9999; transition: transform 0.3s ease; pointer-events: none;
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+.loading-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.15);
+  z-index: 9998; align-items: center; justify-content: center;
+}
+.loading-overlay.show { display: flex; }
+.spinner { width: 36px; height: 36px; border: 3px solid #e8b44c33; border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to{ transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .content { padding: 14px 16px; }
+  header { padding: 0 16px; }
+  .tab-bar { padding: 0 16px; }
+  #tab-org { margin: 0 -16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<div class="loading-overlay" id="loading-overlay"><div class="spinner"></div></div>
+
+<header>
+  <div class="header-brand">
+    <h1>ผังองค์กร มาซารุ</h1>
+    <div class="sub">บริษัท มาซารุ มาร์เก็ตติ้ง จำกัด & ไลค์ช็อป มอลล์ & ไดกิเทรดดิ้ง</div>
+  </div>
+  <div class="header-right">
+    <div class="sync-status" id="sync-status">
+      <div class="sync-dot spin" id="sync-dot"></div>
+      <span id="sync-text">กำลังโหลด...</span>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="reloadData()">🔄 รีเฟรช</button>
+    <button class="btn btn-outline btn-sm" onclick="exportData()">📥 ส่งออก</button>
+    <button class="btn btn-gold" onclick="openAddDeptModal()">+ เพิ่มแผนก</button>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <div class="tab active" id="t-org"   onclick="showTab('org')">🏢 ผังองค์กร</div>
+  <div class="tab"        id="t-table" onclick="showTab('table')">👥 รายชื่อพนักงาน <span class="tab-count" id="tc-table">0</span></div>
+  <div class="tab"        id="t-stats" onclick="showTab('stats')">📊 สรุปอัตรากำลัง</div>
+</div>
+
+<div class="content">
+  <div id="tab-org">
+    <div class="org-chart">
+      <div class="ceo-box">คุณพลวุฒิ บุญวิธวาเจริญ<div class="role">ผู้บริหาร</div></div>
+      <div class="conn-v" style="height:24px"></div>
+      <div class="sec-row" id="sec-area"></div>
+      <div class="conn-v" style="height:20px"></div>
+      <div class="depts-row" id="dept-row"></div>
+    </div>
+  </div>
+
+  <div id="tab-table" style="display:none">
+    <div class="stats-row" id="summary-cards"></div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="ico">🔍</span>
+        <input type="text" id="search-input" placeholder="ค้นหาชื่อ, ชื่อเล่น..." oninput="filterTable()">
+      </div>
+      <select class="filter-select" id="dept-filter" onchange="filterTable()">
+        <option value="">ทุกแผนก</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>ชื่อ-นามสกุล</th><th>ชื่อเล่น</th><th>แผนก</th><th>จัดการ</th></tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-stats" style="display:none">
+    <div class="stats-row" style="margin-bottom:16px" id="stats-hero"></div>
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+</div>
+
+<!-- Member Modal (single edit OR multi-add) -->
+<div class="modal-overlay" id="member-modal">
+  <div class="modal" style="width:500px">
+    <h3 id="modal-title">+ เพิ่มพนักงาน</h3>
+
+    <!-- แผนกปลายทาง -->
+    <div class="form-group">
+      <label>แผนก</label>
+      <select id="m-dept"></select>
+    </div>
+
+    <!-- Single-edit fields (แก้ไข) -->
+    <div id="single-edit-fields">
+      <div class="form-group"><label>ชื่อ-นามสกุล</label><input type="text" id="m-name" placeholder="เช่น น.ส. สมใจ ใจดี"></div>
+      <div class="form-group"><label>ชื่อเล่น</label><input type="text" id="m-nick" placeholder="เช่น ใจ"></div>
+    </div>
+
+    <!-- Multi-add fields (เพิ่มหลายคน) -->
+    <div id="multi-add-fields" style="display:none">
+      <div class="member-row-label">
+        <span>ชื่อ-นามสกุล</span>
+        <span>ชื่อเล่น</span>
+        <span></span>
+      </div>
+      <div class="member-rows" id="member-rows"></div>
+      <button class="add-another-btn" onclick="addMemberRow()">+ เพิ่มรายชื่ออีก</button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModal()">ยกเลิก</button>
+      <button class="btn btn-save"   onclick="saveMember()">💾 บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dept Modal — เพิ่มได้หลายแผนกพร้อมกัน -->
+<div class="modal-overlay" id="dept-modal">
+  <div class="modal dept-modal-wide">
+    <h3>+ เพิ่มแผนก</h3>
+
+    <!-- รายการแผนกที่เลือกแล้ว (queue) -->
+    <div id="dept-queue" class="dept-queue" style="display:none"></div>
+
+    <!-- Selector row -->
+    <div style="display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
+        <div class="form-group" style="margin-bottom:8px">
+          <label>เลือกแผนก</label>
+          <select id="d-preset" onchange="onDeptPresetChange()">
+            <option value="">— เลือกแผนก —</option>
+            <option value="IA|แผนก IA">แผนก IA</option>
+            <option value="ACC|แผนก บัญชี">แผนก บัญชี</option>
+            <option value="HR|แผนก บุคคล">แผนก บุคคล</option>
+            <option value="IT|แผนก IT">แผนก IT</option>
+            <option value="PUR|แผนกจัดซื้อ">แผนกจัดซื้อ</option>
+            <option value="BRD|แผนกแบรนด์">แผนกแบรนด์</option>
+            <option value="WHL|แผนกขายส่ง">แผนกขายส่ง</option>
+            <option value="KOL|แผนก KOL">แผนก KOL</option>
+            <option value="LIV|แผนก ไลฟ์สด">แผนก ไลฟ์สด</option>
+            <option value="MKT-FB|การตลาด Facebook">การตลาด Facebook</option>
+            <option value="SA|แผนก Sale Admin">แผนก Sale Admin</option>
+            <option value="MKT-SHP|การตลาด SHOPEE">การตลาด SHOPEE</option>
+            <option value="MKT-LZD|การตลาด LAZADA">การตลาด LAZADA</option>
+            <option value="AO|แผนก ADD ORDER">แผนก ADD ORDER</option>
+            <option value="GFX|แผนก Graphic">แผนก Graphic</option>
+            <option value="CNT|แผนก Content">แผนก Content</option>
+            <option value="MKT-TT|การตลาด TIKTOK">การตลาด TIKTOK</option>
+            <option value="TEL|แผนก TELESALE">แผนก TELESALE</option>
+            <option value="COO|แผนกประสานงาน">แผนกประสานงาน</option>
+            <option value="CUS|บริการหลังการขาย">บริการหลังการขาย</option>
+            <option value="WH-D|คลังแพ็ค กะเช้า">คลังแพ็ค กะเช้า</option>
+            <option value="WH-N|คลังไลก์ กะกลางคืน">คลังไลก์ กะกลางคืน</option>
+            <option value="SEC|เลขาผู้บริหาร">เลขาผู้บริหาร</option>
+            <option value="__custom__|➕ เพิ่มแผนกใหม่...">➕ เพิ่มแผนกใหม่...</option>
+          </select>
+        </div>
+
+        <!-- Custom fields -->
+        <div id="custom-dept-fields" style="display:none">
+          <div class="form-group" style="margin-bottom:8px"><label>ชื่อแผนก (กรอกเอง)</label><input type="text" id="d-name-custom" placeholder="เช่น แผนกการเงิน"></div>
+          <div class="form-group" style="margin-bottom:8px"><label>รหัสแผนก (กรอกเอง)</label><input type="text" id="d-id-custom" placeholder="เช่น FIN"></div>
+        </div>
+
+        <div id="dept-id-preview" style="display:none; margin-bottom:8px; font-size:12px; color:#888;">
+          รหัสแผนก: <span id="dept-id-show" class="dept-id-badge"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0"><label>ประเภท</label>
+          <select id="d-type">
+            <option value="dept">แผนกทั่วไป</option>
+            <option value="secretary">เลขาผู้บริหาร</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="padding-top:22px; flex-shrink:0;">
+        <button class="btn btn-gold" onclick="enqueueDept()" style="height:38px; padding: 0 16px;">+ เพิ่มในรายการ</button>
+      </div>
+    </div>
+
+    <!-- summary -->
+    <div id="dept-queue-summary" style="display:none; margin-top:12px; font-size:12px; color:#777; background:#f9f7f2; padding:8px 12px; border-radius:8px; border:1px solid var(--border);">
+      📋 รอบันทึก: <strong id="dqs-count">0</strong> แผนก
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeDeptModal()">ยกเลิก</button>
+      <button class="btn btn-save"   onclick="saveDepts()">💾 บันทึกทั้งหมด</button>
+    </div>
+  </div>
+</div>
+
+<!-- Context Menu -->
+<div class="ctx-menu" id="ctx-menu" style="display:none">
+  <div class="ctx-title">🎨 ไฮไลท์สี</div>
+  <div class="ctx-colors">
+    <div class="ctx-color" style="background:#e8b44c" data-hl="gold"   title="ทอง"   onclick="applyHl('gold')"></div>
+    <div class="ctx-color" style="background:#e74c3c" data-hl="red"    title="แดง"   onclick="applyHl('red')"></div>
+    <div class="ctx-color" style="background:#27ae60" data-hl="green"  title="เขียว" onclick="applyHl('green')"></div>
+    <div class="ctx-color" style="background:#2980b9" data-hl="blue"   title="น้ำเงิน" onclick="applyHl('blue')"></div>
+    <div class="ctx-color" style="background:#8e44ad" data-hl="purple" title="ม่วง"  onclick="applyHl('purple')"></div>
+    <div class="ctx-color" style="background:#fff;border:1.5px solid #ddd" data-hl="" title="ล้างสี" onclick="applyHl('')"></div>
+  </div>
+  <div class="ctx-divider"></div>
+  <div class="ctx-item" onclick="ctxEdit()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    แก้ไขข้อมูล
+  </div>
+  <div class="ctx-item danger" onclick="ctxDelete()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+    ลบพนักงาน
+  </div>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbywVp04vff5D3Q3O2uR69Rv8EC43OAxg3TB9wvGkPK-BZPQgR_A2eBPmzl9ETMD3OgN/exec";
+
+// ── Highlight storage ────────────────────────────────────
+function hlKey() { return 'mazaru_hl'; }
+function loadHl() { try { return JSON.parse(localStorage.getItem(hlKey()) || '{}'); } catch(e) { return {}; } }
+function saveHl(obj) { localStorage.setItem(hlKey(), JSON.stringify(obj)); }
+function getHl(memberId) { const hl = loadHl()[memberId]; return hl ? 'hl-' + hl : ''; }
+function setHl(memberId, color) {
+  const hl = loadHl();
+  if (color) hl[memberId] = color; else delete hl[memberId];
+  saveHl(hl);
+}
+
+// ── Context menu ─────────────────────────────────────────
+let ctxTarget = null; // {deptId, memberId, isSec}
+let touchTimer = null;
+
+function showCtx(e, deptId, memberId, isSec) {
+  e.preventDefault();
+  ctxTarget = { deptId, memberId, isSec };
+  const menu = document.getElementById('ctx-menu');
+  menu.style.display = 'block';
+
+  // mark active color
+  const cur = loadHl()[memberId] || '';
+  menu.querySelectorAll('.ctx-color').forEach(el => {
+    el.classList.toggle('active', el.dataset.hl === cur);
+  });
+
+  // position
+  const x = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
+  const y = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+  const mw = menu.offsetWidth || 160, mh = menu.offsetHeight || 160;
+  menu.style.left = Math.min(x, window.innerWidth  - mw - 8) + 'px';
+  menu.style.top  = Math.min(y, window.innerHeight - mh - 8) + 'px';
+}
+
+function hideCtx() { document.getElementById('ctx-menu').style.display = 'none'; ctxTarget = null; }
+
+function applyHl(color) {
+  if (!ctxTarget) return;
+  setHl(ctxTarget.memberId, color);
+  hideCtx();
+  renderAll();
+}
+
+function ctxEdit() {
+  if (!ctxTarget) return;
+  const { deptId, memberId, isSec } = ctxTarget;
+  hideCtx();
+  editMember(deptId, memberId, isSec);
+}
+
+function ctxDelete() {
+  if (!ctxTarget) return;
+  const { deptId, memberId, isSec } = ctxTarget;
+  hideCtx();
+  deleteMemberAction(deptId, memberId, isSec);
+}
+
+function touchStart(e, deptId, memberId, isSec) {
+  touchTimer = setTimeout(() => showCtx(e, deptId, memberId, isSec), 500);
+}
+function touchEnd() { clearTimeout(touchTimer); }
+
+document.addEventListener('click',       e => { if (!e.target.closest('#ctx-menu')) hideCtx(); });
+document.addEventListener('contextmenu', e => { if (!e.target.closest('.member-card')) hideCtx(); });
+
+let data = { secretary: [], departments: [] };
+let editTarget = null;
+let addingToId = null, addingToSecretary = false;
+let allRows = [];
+
+// ── Dept queue for multi-add ──────────────────────────────
+let deptQueue = []; // [{id, name, type}]
+
+function genDeptId() { return 'd' + Date.now(); }
+
+function genId(deptId) {
+  const prefix = deptId && deptId.length <= 10 ? deptId : 'EMP';
+  const allMembers = [
+    ...data.secretary.flatMap(s => s.members),
+    ...data.departments.flatMap(d => d.members)
+  ];
+  const existing = allMembers.filter(m => m.id.startsWith(prefix + '-')).length;
+  const num = String(existing + 1).padStart(3, '0');
+  return prefix + '-' + num;
+}
+
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderLeftColor = type==='err' ? '#c0392b' : '#e8b44c';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function setSync(state, msg) {
+  document.getElementById('sync-dot').className  = 'sync-dot ' + state;
+  document.getElementById('sync-text').textContent = msg;
+}
+
+function showLoading(v) {
+  document.getElementById('loading-overlay').classList.toggle('show', v);
+}
+
+async function apiPost(payload) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+async function reloadData() {
+  setSync('spin', 'กำลังโหลด...');
+  try {
+    const res = await fetch(API_URL);
+    data = await res.json();
+    renderAll();
+    setSync('ok', 'ซิงค์แล้ว');
+    setTimeout(centerOrg, 80);
+  } catch(e) {
+    setSync('err', 'โหลดไม่ได้');
+    toast('❌ เชื่อมต่อ Google Sheet ไม่ได้', 'err');
+    renderAll();
+  }
+}
+
+// ── Dept Modal (multi) ─────────────────────────────────────
+function onDeptPresetChange() {
+  const val = document.getElementById('d-preset').value;
+  const preview = document.getElementById('dept-id-preview');
+  const customFields = document.getElementById('custom-dept-fields');
+
+  if (!val) {
+    preview.style.display = 'none';
+    customFields.style.display = 'none';
+    return;
+  }
+  if (val === '__custom__') {
+    preview.style.display = 'none';
+    customFields.style.display = 'block';
+    setTimeout(() => document.getElementById('d-name-custom').focus(), 100);
+    return;
+  }
+  const [id] = val.split('|');
+  document.getElementById('dept-id-show').textContent = id;
+  preview.style.display = 'block';
+  customFields.style.display = 'none';
+}
+
+function renderDeptQueue() {
+  const queueEl = document.getElementById('dept-queue');
+  const summaryEl = document.getElementById('dept-queue-summary');
+  document.getElementById('dqs-count').textContent = deptQueue.length;
+
+  if (deptQueue.length === 0) {
+    queueEl.style.display = 'none';
+    summaryEl.style.display = 'none';
+    return;
+  }
+  queueEl.style.display = 'flex';
+  summaryEl.style.display = 'block';
+  queueEl.innerHTML = deptQueue.map((d, i) => `
+    <div class="dept-queue-item">
+      <div>
+        <div class="dq-name">${d.name}</div>
+        <div class="dq-id">${d.type === 'secretary' ? '🔑 เลขาผู้บริหาร' : '🏢 แผนกทั่วไป'} · รหัส: ${d.id}</div>
+      </div>
+      <button class="dq-remove" onclick="removeDeptFromQueue(${i})" title="ลบออก">×</button>
+    </div>`).join('');
+}
+
+function removeDeptFromQueue(idx) {
+  deptQueue.splice(idx, 1);
+  renderDeptQueue();
+}
+
+function enqueueDept() {
+  const preset = document.getElementById('d-preset').value;
+  const type   = document.getElementById('d-type').value;
+  let id, name;
+
+  if (!preset) { toast('⚠️ กรุณาเลือกแผนก', 'err'); return; }
+
+  if (preset === '__custom__') {
+    name = document.getElementById('d-name-custom').value.trim();
+    id   = document.getElementById('d-id-custom').value.trim() || genDeptId();
+    if (!name) { toast('⚠️ กรุณากรอกชื่อแผนก', 'err'); return; }
+  } else {
+    const parts = preset.split('|');
+    id   = parts[0];
+    name = parts[1];
+  }
+
+  // ตรวจซ้ำใน data
+  const existsInData = [...data.secretary, ...data.departments].find(d => d.id === id);
+  if (existsInData) { toast('⚠️ แผนกนี้มีอยู่แล้วในระบบ', 'err'); return; }
+  // ตรวจซ้ำใน queue
+  const existsInQueue = deptQueue.find(d => d.id === id);
+  if (existsInQueue) { toast('⚠️ แผนกนี้อยู่ในรายการแล้ว', 'err'); return; }
+
+  deptQueue.push({ id, name, type });
+  renderDeptQueue();
+
+  // reset selector
+  document.getElementById('d-preset').value = '';
+  document.getElementById('dept-id-preview').style.display = 'none';
+  document.getElementById('custom-dept-fields').style.display = 'none';
+  document.getElementById('d-name-custom').value = '';
+  document.getElementById('d-id-custom').value = '';
+  document.getElementById('d-type').value = 'dept';
+
+  toast(`✅ เพิ่ม "${name}" ในรายการแล้ว`);
+}
+
+function openAddDeptModal() {
+  deptQueue = [];
+  renderDeptQueue();
+  document.getElementById('d-preset').value = '';
+  document.getElementById('dept-id-preview').style.display = 'none';
+  document.getElementById('custom-dept-fields').style.display = 'none';
+  document.getElementById('d-name-custom').value = '';
+  document.getElementById('d-id-custom').value = '';
+  document.getElementById('d-type').value = 'dept';
+  document.getElementById('dept-modal').classList.add('open');
+}
+function closeDeptModal() {
+  document.getElementById('dept-modal').classList.remove('open');
+  deptQueue = [];
+}
+
+async function saveDepts() {
+  // ถ้า queue ว่าง ลองเพิ่มสิ่งที่เลือกอยู่ก่อน
+  if (deptQueue.length === 0) {
+    const preset = document.getElementById('d-preset').value;
+    if (preset) {
+      enqueueDept();
+      if (deptQueue.length === 0) return; // enqueue ล้มเหลว
+    } else {
+      toast('⚠️ กรุณาเลือกแผนกหรือเพิ่มในรายการก่อน', 'err');
+      return;
+    }
+  }
+
+  showLoading(true);
+  const toSave = [...deptQueue];
+  toSave.forEach(d => {
+    if (d.type === 'secretary') {
+      data.secretary.push({ id: d.id, title: d.name, name: d.name, members: [] });
+    } else {
+      data.departments.push({ id: d.id, name: d.name, members: [] });
+    }
+  });
+  closeDeptModal();
+  renderAll();
+
+  try {
+    for (const d of toSave) {
+      await apiPost({ action: 'addDept', id: d.id, name: d.name, type: d.type });
+    }
+    toast(`✅ เพิ่ม ${toSave.length} แผนกแล้ว`);
+  } catch(e) {
+    toast('⚠️ อัปเดต Sheet ไม่สำเร็จบางส่วน', 'err');
+  }
+  showLoading(false);
+}
+
+// ── Render: ORG ─────────────────────────────────────────
+function renderOrg() {
+  document.getElementById('sec-area').innerHTML = data.secretary.map(sec => `
+    <div class="sec-box">
+      <div class="sec-title" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>${sec.title || sec.name}</span>
+        <button class="dept-del-btn" onclick="deleteSecAction('${sec.id}')" title="ลบเลขาผู้บริหาร"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> ลบ</button>
+      </div>
+      ${sec.members.map(m => `
+        <div class="member-card ${getHl(m.id)}" oncontextmenu="showCtx(event,'${sec.id}','${m.id}',true)" ontouchstart="touchStart(event,'${sec.id}','${m.id}',true)" ontouchend="touchEnd()">
+          <div class="m-info">
+            <div class="m-name" title="${m.name}">${m.name}</div>
+            <div class="m-nick">${m.nick}</div>
+          </div>
+          <div class="m-acts">
+            <button class="btn-edit" onclick="editMember('${sec.id}','${m.id}',true)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> แก้ไข</button>
+            <button class="btn-delete" onclick="deleteMemberAction('${sec.id}','${m.id}',true)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> ลบ</button>
+          </div>
+        </div>`).join('')}
+      <button class="add-m-btn" onclick="openAddMember('${sec.id}',true)">+ เพิ่มพนักงาน</button>
+    </div>`).join('');
+
+  document.getElementById('dept-row').innerHTML = data.departments.map(dept => `
+    <div class="dept-col">
+      <div class="conn-v" style="height:20px"></div>
+      <div class="dept-header">
+        ${dept.name}
+        <span class="dept-count">${dept.members.length}</span>
+        <button class="dept-del-btn" onclick="deleteDeptAction('${dept.id}')"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> ลบ</button>
+      </div>
+      <div class="member-list">
+        ${dept.members.map(m => `
+          <div class="member-card ${getHl(m.id)}" oncontextmenu="showCtx(event,'${dept.id}','${m.id}',false)" ontouchstart="touchStart(event,'${dept.id}','${m.id}',false)" ontouchend="touchEnd()">
+            <div class="m-info">
+              <div class="m-name" title="${m.name}">${m.name}</div>
+              <div class="m-nick">${m.nick}</div>
+            </div>
+            <div class="m-acts">
+              <button class="btn-edit" onclick="editMember('${dept.id}','${m.id}',false)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> แก้ไข</button>
+              <button class="btn-delete" onclick="deleteMemberAction('${dept.id}','${m.id}',false)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> ลบ</button>
+            </div>
+          </div>`).join('')}
+        <button class="add-m-btn" onclick="openAddMember('${dept.id}',false)">+ เพิ่ม</button>
+      </div>
+    </div>`).join('');
+}
+
+// ── Render: TABLE ───────────────────────────────────────
+function renderTable() {
+  const filter = document.getElementById('dept-filter');
+  const currentVal = filter.value;
+  filter.innerHTML = '<option value="">ทุกแผนก</option>';
+  [...data.secretary, ...data.departments].forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = d.title || d.name;
+    filter.appendChild(opt);
+  });
+  filter.value = currentVal;
+
+  allRows = [];
+  [...data.secretary.map(s => ({...s, isSec: true})), ...data.departments.map(d => ({...d, isSec: false}))].forEach(dept => {
+    dept.members.forEach(m => { allRows.push({ dept, m }); });
+  });
+
+  document.getElementById('tc-table').textContent = allRows.length;
+
+  const total = allRows.length;
+  const deptCount = data.departments.length;
+  const bigDept = [...data.departments].sort((a,b) => b.members.length - a.members.length)[0];
+  document.getElementById('summary-cards').innerHTML = `
+    <div class="stat-card hero"><div class="stat-label">พนักงานทั้งหมด</div><div class="stat-num">${total} <span>คน</span></div></div>
+    <div class="stat-card"><div class="stat-label">จำนวนแผนก</div><div class="stat-num">${deptCount} <span>แผนก</span></div></div>
+    <div class="stat-card"><div class="stat-label">แผนกใหญ่สุด</div><div class="stat-num" style="font-size:14px;margin-top:4px">${bigDept?.name || '-'} <span>(${bigDept?.members.length||0} คน)</span></div></div>`;
+
+  filterTable();
+}
+
+function filterTable() {
+  const q    = document.getElementById('search-input').value.toLowerCase();
+  const dept = document.getElementById('dept-filter').value;
+  const tbody = document.getElementById('table-body');
+  let i = 0;
+  tbody.innerHTML = allRows
+    .filter(({dept: d, m}) => {
+      const matchDept   = !dept || d.id === dept;
+      const matchSearch = !q || m.name.toLowerCase().includes(q) || m.nick.toLowerCase().includes(q);
+      return matchDept && matchSearch;
+    })
+    .map(({dept: d, m}) => {
+      i++;
+      return `<tr>
+        <td class="row-num">${i}</td>
+        <td>${m.name}</td>
+        <td><span class="badge badge-nick">${m.nick}</span></td>
+        <td><span class="badge badge-dept">${d.title || d.name}</span></td>
+        <td><div class="row-actions">
+          <button class="btn-edit" onclick="editMember('${d.id}','${m.id}',${d.isSec})"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> แก้ไข</button>
+          <button class="btn-delete" onclick="deleteMemberAction('${d.id}','${m.id}',${d.isSec})"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> ลบ</button>
+        </div></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="5" style="text-align:center;color:#aaa;padding:24px">ไม่พบข้อมูล</td></tr>';
+}
+
+// ── Render: STATS ───────────────────────────────────────
+function renderStats() {
+  const all = [
+    ...data.secretary.map(s => ({ name: s.title || s.name, count: s.members.length })),
+    ...data.departments.map(d => ({ name: d.name, count: d.members.length }))
+  ].sort((a,b) => b.count - a.count);
+  const total = all.reduce((s,d) => s + d.count, 0);
+
+  document.getElementById('stats-hero').innerHTML = `
+    <div class="stat-card hero" style="grid-column:1/-1">
+      <div class="stat-label">บุคลากรทั้งหมด</div>
+      <div class="stat-num">${total} <span>คน</span></div>
+    </div>`;
+
+  document.getElementById('stats-grid').innerHTML = all.map(d => `
+    <div class="stat-item">
+      <div class="dept-name">${d.name}</div>
+      <div class="dept-count-num">${d.count} <span>คน</span></div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:${total?Math.round(d.count/total*100):0}%"></div></div>
+    </div>`).join('');
+}
+
+function renderAll() { renderOrg(); renderTable(); renderStats(); }
+
+function showTab(tab) {
+  ['org','table','stats'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+    document.getElementById('t-'+t).classList.toggle('active', t===tab);
+  });
+}
+
+// ── Member Modal ─────────────────────────────────────────
+function addMemberRow(name='', nick='') {
+  const rows = document.getElementById('member-rows');
+  const div = document.createElement('div');
+  div.className = 'member-row';
+  div.innerHTML = `
+    <input type="text" placeholder="ชื่อ-นามสกุล" value="${name}">
+    <input type="text" placeholder="ชื่อเล่น" value="${nick}">
+    <button class="member-row-remove" onclick="removeMemberRow(this)" title="ลบ">×</button>`;
+  rows.appendChild(div);
+  div.querySelector('input').focus();
+}
+
+function removeMemberRow(btn) {
+  const row = btn.closest('.member-row');
+  const rows = document.getElementById('member-rows');
+  if (rows.children.length > 1) {
+    row.remove();
+  } else {
+    toast('⚠️ ต้องมีอย่างน้อย 1 รายชื่อ', 'err');
+  }
+}
+
+function openAddMember(id, isSec) {
+  addingToId = id; addingToSecretary = isSec; editTarget = null;
+  document.getElementById('modal-title').textContent = '+ เพิ่มพนักงาน';
+  document.getElementById('single-edit-fields').style.display = 'none';
+  document.getElementById('multi-add-fields').style.display = 'block';
+  // clear & add first row
+  document.getElementById('member-rows').innerHTML = '';
+  addMemberRow();
+  populateDeptSelect(id);
+  document.getElementById('member-modal').classList.add('open');
+}
+
+function editMember(deptId, memberId, isSec) {
+  const pool = isSec ? data.secretary : data.departments;
+  const dept = pool.find(d => d.id === deptId);
+  const m    = dept?.members.find(m => m.id === memberId);
+  if (!m) return;
+  addingToId = deptId; addingToSecretary = isSec;
+  editTarget = { deptId, memberId, isSec };
+  document.getElementById('modal-title').textContent = '✏️ แก้ไขพนักงาน';
+  document.getElementById('single-edit-fields').style.display = 'block';
+  document.getElementById('multi-add-fields').style.display = 'none';
+  document.getElementById('m-name').value = m.name;
+  document.getElementById('m-nick').value = m.nick;
+  populateDeptSelect(deptId);
+  document.getElementById('member-modal').classList.add('open');
+}
+
+function populateDeptSelect(selectedId) {
+  const sel = document.getElementById('m-dept');
+  sel.innerHTML = [
+    ...data.secretary.map(s  => `<option value="${s.id}" ${s.id===selectedId?'selected':''}>${s.title||s.name}</option>`),
+    ...data.departments.map(d => `<option value="${d.id}" ${d.id===selectedId?'selected':''}>${d.name}</option>`)
+  ].join('');
+}
+
+async function saveMember() {
+  const deptId = document.getElementById('m-dept').value;
+  showLoading(true);
+
+  try {
+    if (editTarget) {
+      // single edit
+      const name = document.getElementById('m-name').value.trim();
+      const nick = document.getElementById('m-nick').value.trim();
+      if (!name) { toast('⚠️ กรุณากรอกชื่อ', 'err'); showLoading(false); return; }
+
+      const oldPool = editTarget.isSec ? data.secretary : data.departments;
+      const oldDept = oldPool.find(d => d.id === editTarget.deptId);
+      const mIdx    = oldDept.members.findIndex(m => m.id === editTarget.memberId);
+      const member  = { ...oldDept.members[mIdx], name, nick };
+      if (deptId === editTarget.deptId) {
+        oldDept.members[mIdx] = member;
+      } else {
+        oldDept.members.splice(mIdx, 1);
+        const newDept = [...data.secretary, ...data.departments].find(d => d.id === deptId);
+        if (newDept) newDept.members.push(member);
+      }
+      await apiPost({ action: 'editMember', id: editTarget.memberId, name, nick, dept_id: deptId });
+      toast('✅ บันทึกสำเร็จ');
+      closeModal(); renderAll();
+
+    } else {
+      // multi add
+      const rowEls = document.getElementById('member-rows').querySelectorAll('.member-row');
+      const entries = [];
+      for (const row of rowEls) {
+        const inputs = row.querySelectorAll('input');
+        const name = inputs[0].value.trim();
+        const nick = inputs[1].value.trim();
+        if (name) entries.push({ name, nick });
+      }
+      if (entries.length === 0) { toast('⚠️ กรุณากรอกชื่ออย่างน้อย 1 คน', 'err'); showLoading(false); return; }
+
+      const pool = [...data.secretary, ...data.departments];
+      const dept = pool.find(d => d.id === deptId);
+      const added = [];
+      for (const e of entries) {
+        const id = genId(deptId);
+        if (dept) dept.members.push({ id, name: e.name, nick: e.nick });
+        added.push({ id, name: e.name, nick: e.nick, dept_id: deptId });
+      }
+      closeModal(); renderAll();
+      for (const a of added) {
+        await apiPost({ action: 'addMember', id: a.id, name: a.name, nick: a.nick, dept_id: a.dept_id });
+      }
+      toast(`✅ เพิ่ม ${added.length} คนแล้ว`);
+    }
+  } catch(e) {
+    toast('❌ บันทึกไม่ได้ ลองอีกครั้ง', 'err');
+  } finally {
+    showLoading(false);
+  }
+}
+
+async function deleteMemberAction(deptId, memberId, isSec) {
+  if (!confirm('ลบพนักงานนี้ออก?')) return;
+  showLoading(true);
+  const pool = isSec ? data.secretary : data.departments;
+  const dept = pool.find(d => d.id === deptId);
+  if (dept) dept.members = dept.members.filter(m => m.id !== memberId);
+  renderAll();
+  try {
+    await apiPost({ action: 'deleteMember', id: memberId });
+    toast('🗑 ลบแล้ว');
+  } catch(e) { toast('⚠️ อัปเดต Sheet ไม่สำเร็จ', 'err'); }
+  showLoading(false);
+}
+
+function closeModal() { document.getElementById('member-modal').classList.remove('open'); editTarget = null; }
+
+async function deleteSecAction(id) {
+  const sec = data.secretary.find(s => s.id === id);
+  if (!sec) return;
+  if (!confirm(`ลบเลขาผู้บริหาร "${sec.name}" และพนักงาน ${sec.members.length} คน?`)) return;
+  showLoading(true);
+  data.secretary = data.secretary.filter(s => s.id !== id);
+  renderAll();
+  try {
+    await apiPost({ action: 'deleteDept', id });
+    toast('🗑 ลบเลขาผู้บริหารแล้ว');
+  } catch(e) { toast('⚠️ อัปเดต Sheet ไม่สำเร็จ', 'err'); }
+  showLoading(false);
+}
+
+async function deleteDeptAction(id) {
+  const dept = data.departments.find(d => d.id === id);
+  if (!dept) return;
+  if (!confirm(`ลบแผนก "${dept.name}" และพนักงาน ${dept.members.length} คน?`)) return;
+  showLoading(true);
+  data.departments = data.departments.filter(d => d.id !== id);
+  renderAll();
+  try {
+    await apiPost({ action: 'deleteDept', id });
+    toast('🗑 ลบแผนกแล้ว');
+  } catch(e) { toast('⚠️ อัปเดต Sheet ไม่สำเร็จ', 'err'); }
+  showLoading(false);
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mazaru_org_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  toast('📥 ส่งออกสำเร็จ');
+}
+
+function centerOrg() {
+  const el    = document.getElementById('tab-org');
+  const chart = el.querySelector('.org-chart');
+  if (!chart) return;
+  const excess = chart.scrollWidth - el.clientWidth;
+  if (excess > 0) el.scrollLeft = excess / 2;
+}
+
+document.getElementById('member-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('dept-modal').addEventListener('click',   e => { if (e.target === e.currentTarget) closeDeptModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDeptModal(); } });
+
+reloadData();
+</script>
+</body>
+</html>
